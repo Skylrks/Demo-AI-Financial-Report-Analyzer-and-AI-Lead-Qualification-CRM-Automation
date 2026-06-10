@@ -1,0 +1,6 @@
+name,company,email,role,industry,company_size,budget,urgency,timeline,source,pain_points,notes
+Maya Chen,Atlas Growth Studio,maya@atlasgrowth.example,Founder,B2B marketing agency,11-50,"$6,000",Urgent,Need MVP this week,Upwork,"Manual lead intake in spreadsheets, duplicate follow-ups, and missed replies in HubSpot.","Wants AI to qualify HOT/WARM/COLD leads, update CRM, and draft follow-up emails."
+Rafi Pratama,Nusa Clinics,rafi@nusa-clinics.example,Operations Manager,Healthcare operations,51-200,"$3,500",This month,Go live in 30 days,LinkedIn,"Reception team manually copies inquiry forms into Notion and forgets follow-up tasks.","Needs workflow design before budget approval."
+Lina Hartono,SideQuest Academy,lina@sidequest.example,Teacher,Education,1-10,"$250",Exploring,Maybe later,Website,"Curious about AI chatbots for a student club.","No budget allocated yet."
+Oliver Grant,ForgeOps,oliver@forgeops.example,Director of Revenue Ops,SaaS,51-200,"$9k",Urgent,ASAP,Referral,"Salesforce leads are messy, reps miss high-value demo requests, and follow-up timing is inconsistent.","Has CRM admin ready and wants a prototype before next board update."
+

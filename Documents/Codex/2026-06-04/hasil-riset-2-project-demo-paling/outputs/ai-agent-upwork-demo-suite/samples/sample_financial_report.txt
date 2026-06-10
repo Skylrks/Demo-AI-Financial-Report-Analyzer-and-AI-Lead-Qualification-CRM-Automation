@@ -1,0 +1,22 @@
+Fictional sample for demo only.
+
+Company: Northwind Robotics Services
+Period: FY2024 to FY2025
+Currency: USD
+
+metric,2024,2025
+Revenue,850000,1250000
+Gross Profit,390000,610000
+Operating Expenses,310000,510000
+Net Income,64000,78000
+Cash,120000,95000
+Accounts Receivable,90000,185000
+Current Assets,260000,330000
+Current Liabilities,140000,220000
+Inventory,70000,108000
+Debt,180000,260000
+Equity,300000,340000
+
+Management notes:
+Northwind Robotics Services expanded from maintenance contracts into workflow automation projects for mid-market logistics clients. Revenue increased after three enterprise deployments, but collections slowed because two large customers moved to 75-day payment terms. Operating expenses increased after hiring implementation specialists and adding cloud infrastructure for customer pilots. The finance team wants a monthly dashboard that highlights margin pressure, receivable risk, and recommended next actions.
+
