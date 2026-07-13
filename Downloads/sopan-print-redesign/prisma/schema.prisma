@@ -1,0 +1,152 @@
+// Sopan Print — Marketplace Cetak Undangan Pernikahan
+// Prisma schema (PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Product {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  description  String
+  pricePer100  Int      // harga per 100 lembar (rupiah)
+  minQuantity  Int      @default(50)
+  images       String   @default("[]") // JSON array of URLs
+  category     String   @default("pernikahan")
+  badge        String?  // "Terlaris" | "Baru" | null
+  isActive     Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  paperType    String?
+  size         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders Order[]
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model Order {
+  id             String   @id @default(cuid())
+  orderNumber    String   @unique
+
+  // Data pemesan
+  customerName   String
+  customerPhone  String
+  customerEmail  String?
+
+  // Data undangan
+  brideName      String
+  groomName      String
+  weddingDate    String
+  weddingTime    String
+  venueName      String
+  venueAddress   String
+  customNotes    String?
+
+  // Produk
+  productId      String?
+  productName    String
+  quantity       Int
+
+  // Harga (snapshot)
+  pricePer100    Int
+  subtotal       Int
+  shippingCost   Int      @default(0)
+  totalAmount    Int
+
+  // Pengiriman
+  recipientName   String
+  recipientPhone  String
+  shippingAddress String
+  city            String
+  province        String
+  postalCode      String
+  courier         String?
+  trackingNumber  String?
+
+  // Pembayaran
+  paymentMethod    String   @default("QRIS")
+  paymentStatus    String   @default("pending") // pending | paid | expired | refunded
+  paymentProofUrl  String?
+  midtransOrderId  String?
+  paidAt           DateTime?
+
+  // Status
+  status        String   @default("new")
+  // new → confirmed → designing → printing → shipping → delivered → cancelled
+  adminNotes    String?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  product       Product?  @relation(fields: [productId], references: [id])
+  statusHistory OrderStatusHistory[]
+  uploads       OrderUpload[]
+
+  @@index([orderNumber])
+  @@index([status])
+  @@index([paymentStatus])
+}
+
+model OrderStatusHistory {
+  id        String   @id @default(cuid())
+  orderId   String
+  status    String
+  note      String?
+  createdAt DateTime @default(now())
+
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model OrderUpload {
+  id        String   @id @default(cuid())
+  orderId   String
+  fileUrl   String
+  fileType  String?
+  caption   String?
+  createdAt DateTime @default(now())
+
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model Testimonial {
+  id           String   @id @default(cuid())
+  customerName String
+  city         String
+  orderId      String?
+  rating       Int      @default(5)
+  review       String
+  photoUrl     String?
+  isApproved   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([isApproved])
+}
+
+model Setting {
+  key       String   @id
+  value     String?
+  updatedAt DateTime @updatedAt
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String   // hashed (simple base64+salt for demo)
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}
